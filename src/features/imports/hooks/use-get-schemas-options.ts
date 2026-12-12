@@ -1,9 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { getSchemasOptions } from '../api';
+import { schemasOptionsQueryOptions } from '../queries';
 
 export const useGetSchemasOptions = () => {
-  return useQuery({
-    queryKey: ['schema-options'],
-    queryFn: getSchemasOptions,
-  });
+  return useQuery(schemasOptionsQueryOptions());
 };

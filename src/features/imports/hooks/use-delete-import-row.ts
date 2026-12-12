@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { deleteImportRow } from '../api';
 import type { DeleteImportRowData } from '../types';
 import { mutationKeys } from '../constants/mutation-keys';
+import { queryKeys } from '../constants/query-keys';
 
 export const useDeleteImportRow = () => {
   const queryClient = useQueryClient();
@@ -11,7 +12,7 @@ export const useDeleteImportRow = () => {
     mutationFn: ({ importId, rowId }: DeleteImportRowData) => deleteImportRow({ importId, rowId }),
     onSuccess: (_, data) => {
       return queryClient.invalidateQueries({
-        queryKey: ['imports', data.importId, 'rows'],
+        queryKey: queryKeys.allImportRows(data.importId),
       });
     },
   });
