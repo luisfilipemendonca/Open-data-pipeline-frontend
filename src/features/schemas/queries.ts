@@ -1,6 +1,6 @@
 import { queryOptions } from '@tanstack/react-query';
 import type { Pagination } from '@/types/pagination';
-import { getSchemaDetails, getSchemas } from './api';
+import { getSchemaDetails, getSchemas, getSchemasOptions } from './api';
 import { queryKeys } from './constants/query-keys';
 import type { SchemaDetails } from './types';
 
@@ -14,4 +14,10 @@ export const schemaDetailsQueryOptions = (schemaId: SchemaDetails['id']) =>
   queryOptions({
     queryKey: queryKeys.details(schemaId),
     queryFn: () => getSchemaDetails(schemaId),
+  });
+
+export const schemasOptionsQueryOptions = () =>
+  queryOptions({
+    queryKey: queryKeys.options,
+    queryFn: getSchemasOptions,
   });

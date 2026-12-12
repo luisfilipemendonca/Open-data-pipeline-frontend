@@ -11,7 +11,6 @@ import type {
   ImportDetailsResponse,
   ImportResponse,
   ImportRowsResponse,
-  SchemasOptionsResponse,
 } from './types';
 
 export const getImports = async ({
@@ -28,12 +27,6 @@ export const getImports = async ({
     data: mapImportsResponse(data.data),
     pagination: mapPaginationResponse(data.pagination),
   };
-};
-
-export const getSchemasOptions = async (): Promise<SchemasOptionsResponse> => {
-  const { data } = await api.get<SchemasOptionsResponse>('/schemas/options');
-
-  return data;
 };
 
 export const getImportDetails = async (importId: number): Promise<GetImportDetailsResponse> => {

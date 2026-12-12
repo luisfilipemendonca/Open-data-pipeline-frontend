@@ -1,3 +1,4 @@
+import type { SelectOption } from '@/components/select-field';
 import type { Paginated } from '@/types/pagination';
 
 export type SchemaResponse = {
@@ -39,4 +40,8 @@ export type SchemaDetails = Pick<SchemaDetailsResponse, 'id' | 'name' | 'version
   createdAt: SchemaDetailsResponse['created_at'];
   updatedAt: SchemaDetailsResponse['updated_at'];
   fields: SchemaDetailsField[];
+};
+
+export type SchemasOptionsResponse = {
+  data: SelectOption[];
 };

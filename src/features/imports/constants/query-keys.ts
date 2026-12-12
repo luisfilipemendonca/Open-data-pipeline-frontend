@@ -13,6 +13,4 @@ export const queryKeys = {
     pageSize,
   }: Pick<Pagination, 'page' | 'pageSize'> & Pick<Import, 'importId'>) =>
     [...queryKeys.allImportRows(importId), { page, pageSize }] as const,
-  // Temporary: moves to the schemas feature with getSchemasOptions.
-  schemasOptions: ['schemas', 'options'] as const,
 };

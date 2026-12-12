@@ -1,6 +1,6 @@
 import { queryOptions } from '@tanstack/react-query';
 import type { Pagination } from '@/types/pagination';
-import { getImportDetails, getImportRows, getImports, getSchemasOptions } from './api';
+import { getImportDetails, getImportRows, getImports } from './api';
 import { queryKeys } from './constants/query-keys';
 import type { Import } from './types';
 
@@ -24,10 +24,4 @@ export const importRowsQueryOptions = ({
   queryOptions({
     queryKey: queryKeys.importRows({ importId, page, pageSize }),
     queryFn: () => getImportRows({ importId, page, pageSize }),
-  });
-
-export const schemasOptionsQueryOptions = () =>
-  queryOptions({
-    queryKey: queryKeys.schemasOptions,
-    queryFn: getSchemasOptions,
   });

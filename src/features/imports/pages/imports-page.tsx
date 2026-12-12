@@ -7,7 +7,7 @@ import { usePagination } from '@/hooks/use-pagination';
 import { SelectField, type SelectOption } from '@/components/select-field';
 import { UploadField } from '@/components/upload-field';
 import { useState } from 'react';
-import { useGetSchemasOptions } from '../hooks/use-get-schemas-options';
+import { useGetSchemasOptions } from '@/features/schemas/hooks/use-get-schemas-options';
 import type { Import } from '../types';
 import { useNavigate } from '@tanstack/react-router';
 import { useDeleteImport } from '../hooks/use-delete-import';

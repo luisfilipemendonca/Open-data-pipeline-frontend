@@ -1,4 +1,3 @@
-import type { SelectOption } from '@/components/select-field';
 import type { Paginated } from '@/types/pagination';
 
 // Mirrors ImportStatus from the OpenAPI schema. Switch to the generated type in Phase 2.
@@ -28,10 +27,6 @@ export type Import = {
 };
 
 export type GetImportsResponse = Paginated<Import>;
-
-export type SchemasOptionsResponse = {
-  data: SelectOption[];
-};
 
 export type ImportDetailsFieldsErrorsResponse = {
   field: string;

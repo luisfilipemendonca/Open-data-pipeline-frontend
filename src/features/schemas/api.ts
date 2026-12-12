@@ -4,6 +4,7 @@ import type {
   SchemaResponse,
   SchemaDetails,
   SchemaDetailsResponse,
+  SchemasOptionsResponse,
 } from './types';
 import type { PaginatedResponse, Pagination } from '@/types/pagination';
 import { mapPaginationResponse } from '@/mappers/pagination';
@@ -30,4 +31,10 @@ export const getSchemaDetails = async (schemaId: SchemaDetails['id']): Promise<S
   const { data } = await api.get<SchemaDetailsResponse>(`/schemas/${schemaId}`);
 
   return mapSchemaDetailsResponse(data);
+};
+
+export const getSchemasOptions = async (): Promise<SchemasOptionsResponse> => {
+  const { data } = await api.get<SchemasOptionsResponse>('/schemas/options');
+
+  return data;
 };
