@@ -13,7 +13,7 @@ export const ImportDetailsTable = ({ importId }: ImportDetailsTableProps) => {
   const { currentPage, currentPageSize, processPagination } = usePagination();
 
   const { data } = useGetImportRows({
-    importId: importId,
+    importId,
     page: currentPage,
     pageSize: currentPageSize,
   });
@@ -98,7 +98,7 @@ export const ImportDetailsTable = ({ importId }: ImportDetailsTableProps) => {
         {
           type: 'item',
           label: 'Delete',
-          callback: (row) => deleteImportRowMutation({ importId: 41, rowId: row.id }),
+          callback: (row) => deleteImportRowMutation({ importId, rowId: row.id }),
           variant: 'destructive',
         },
       ]}
