@@ -1,7 +1,12 @@
 import { AppSidebar } from '@/components/app-sidebar';
-import { createRootRoute, Outlet } from '@tanstack/react-router';
+import type { QueryClient } from '@tanstack/react-query';
+import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
 
-export const Route = createRootRoute({
+export type RouterContext = {
+  queryClient: QueryClient;
+};
+
+export const Route = createRootRouteWithContext<RouterContext>()({
   component: () => (
     <div className="bg-linear-to-b from-slate-100/50 to-slate-0 min-h-screen flex">
       <AppSidebar />

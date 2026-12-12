@@ -52,7 +52,7 @@ export const ImportsPage = () => {
     navigate({
       to: '/imports/$importId',
       params: {
-        importId: row.importId.toString(),
+        importId: row.importId,
       },
     });
   };

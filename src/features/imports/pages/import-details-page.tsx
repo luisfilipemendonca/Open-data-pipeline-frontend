@@ -7,8 +7,8 @@ export const ImportDetailsPage = () => {
 
   return (
     <div className="flex flex-col gap-8">
-      <ImportDetails importId={+importId} />
-      <ImportDetailsTable importId={+importId} />
+      <ImportDetails importId={importId} />
+      <ImportDetailsTable importId={importId} />
     </div>
   );
 };

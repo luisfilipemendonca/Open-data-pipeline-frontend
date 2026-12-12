@@ -13,8 +13,6 @@ import type { ImportDetailsProps } from './types';
 export const ImportDetails = ({ importId }: ImportDetailsProps) => {
   const { data: importDetails } = useGetImportDetails(importId);
 
-  if (!importDetails?.data) return null;
-
   return (
     <div>
       <div className="flex justify-between items-center mb-8">

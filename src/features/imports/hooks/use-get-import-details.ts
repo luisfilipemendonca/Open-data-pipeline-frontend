@@ -1,11 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
-import { getImportDetails } from '../api';
-import { queryKeys } from '../constants/query-keys';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { importDetailsQueryOptions } from '../queries';
 import type { Import } from '../types';
 
 export const useGetImportDetails = (importId: Import['importId']) => {
-  return useQuery({
-    queryKey: queryKeys.details(importId),
-    queryFn: () => getImportDetails(importId),
-  });
+  return useSuspenseQuery(importDetailsQueryOptions(importId));
 };
