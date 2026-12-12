@@ -9,5 +9,6 @@ export type SelectFieldProps = {
   selectedValue?: string;
   placeholder?: string;
   options: SelectOption[];
+  disabled?: boolean;
   onChange: (value: string | null) => void;
 };

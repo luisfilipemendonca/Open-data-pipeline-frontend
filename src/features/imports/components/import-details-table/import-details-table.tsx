@@ -12,7 +12,7 @@ import type { ImportDetailsTableProps } from './types';
 export const ImportDetailsTable = ({ importId }: ImportDetailsTableProps) => {
   const { currentPage, currentPageSize, processPagination } = usePagination();
 
-  const { data } = useGetImportRows({
+  const { data, isPending, isPlaceholderData, isError, refetch } = useGetImportRows({
     importId,
     page: currentPage,
     pageSize: currentPageSize,
@@ -65,6 +65,10 @@ export const ImportDetailsTable = ({ importId }: ImportDetailsTableProps) => {
       data={data?.data ?? []}
       columns={columns}
       pagination={processPagination(data?.pagination)}
+      isLoading={isPending || isPlaceholderData}
+      isError={isError}
+      onRetry={() => refetch()}
+      emptyMessage="This import has no records."
       actions={[
         {
           type: 'item',

@@ -6,11 +6,12 @@ export const DataTablePaginationButtonFactory = ({
   type,
   page,
   value,
+  disabled = false,
 }: DataTablePaginationButtonFactoryProps) => {
   if (type === 'button' && value !== undefined) {
     return (
       <PaginationItem>
-        <DataTablePageLink page={value} isActive={page === value}>
+        <DataTablePageLink page={value} isActive={page === value} disabled={disabled}>
           {value}
         </DataTablePageLink>
       </PaginationItem>

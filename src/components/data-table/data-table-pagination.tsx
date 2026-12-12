@@ -15,7 +15,7 @@ const PAGE_SIZE_SELECT_OPTIONS: SelectOption[] = PAGE_SIZE_OPTIONS.map((pageSize
   label: String(pageSize),
 }));
 
-export const DataTablePagination = ({ pagination }: DataTablePaginationProps) => {
+export const DataTablePagination = ({ pagination, disabled = false }: DataTablePaginationProps) => {
   const { page, pageSize, totalPages } = pagination;
 
   const paginationButtons = useMemo(() => {
@@ -75,8 +75,8 @@ export const DataTablePagination = ({ pagination }: DataTablePaginationProps) =>
     return paginationButtonsArr;
   }, [page, totalPages]);
 
-  const isBackDisabled = page <= 1;
-  const isForwardDisabled = page >= totalPages;
+  const isBackDisabled = disabled || page <= 1;
+  const isForwardDisabled = disabled || page >= totalPages;
 
   return (
     <div className="flex justify-between items-center">
@@ -85,6 +85,7 @@ export const DataTablePagination = ({ pagination }: DataTablePaginationProps) =>
           label="Rows per page"
           options={PAGE_SIZE_SELECT_OPTIONS}
           selectedValue={pageSize.toString()}
+          disabled={disabled}
           onChange={(value) => (value ? pagination?.onPageSizeChange(+value) : undefined)}
         />
       </div>
@@ -116,6 +117,7 @@ export const DataTablePagination = ({ pagination }: DataTablePaginationProps) =>
               type={button.type}
               value={button?.value}
               page={page}
+              disabled={disabled}
             />
           ))}
           <PaginationItem>

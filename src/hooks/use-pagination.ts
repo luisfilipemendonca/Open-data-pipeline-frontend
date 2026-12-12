@@ -22,6 +22,10 @@ export const usePagination = () => {
 
     return {
       ...pagination,
+      // The URL is the source of truth: while the previous page is still shown
+      // (placeholder data), highlight the page being loaded.
+      page: currentPage,
+      pageSize: currentPageSize,
       onPageSizeChange: handlePageSizeChange,
     };
   };

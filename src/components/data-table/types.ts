@@ -28,10 +28,16 @@ export type DataTableProps<T extends object> = {
   actions?: (DataTableAction<T> | DataTableActionSeparator)[];
   pagination?: BaseDataTablePagination;
   rowId: (row: T) => string | number;
+  /** Shows skeleton rows and disables the pagination. */
+  isLoading?: boolean;
+  isError?: boolean;
+  onRetry?: () => void;
+  emptyMessage?: string;
 };
 
 export type DataTablePaginationProps = {
   pagination: BaseDataTablePagination;
+  disabled?: boolean;
 };
 
 export type DataTableActionsProps<T extends object> = {
@@ -54,4 +60,6 @@ export type PaginationButtonType = {
 };
 
 export type DataTablePaginationButtonFactoryProps = Omit<PaginationButtonType, 'key'> &
-  Pick<BaseDataTablePagination, 'page'>;
+  Pick<BaseDataTablePagination, 'page'> & {
+    disabled?: boolean;
+  };

@@ -8,6 +8,7 @@ export const SelectField = ({
   options,
   selectedValue,
   placeholder,
+  disabled = false,
   onChange,
 }: SelectFieldProps) => {
   const selectId = useId();
@@ -19,7 +20,7 @@ export const SelectField = ({
         id={selectId}
         value={selectedValue}
         onValueChange={(value) => onChange(value)}
-        disabled={!options.length}
+        disabled={disabled || !options.length}
       >
         <SelectTrigger className="w-full">
           <SelectValue placeholder={placeholder} />

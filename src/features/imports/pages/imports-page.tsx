@@ -43,7 +43,10 @@ const CreateImportForm = () => {
 
 export const ImportsPage = () => {
   const { currentPage, currentPageSize, processPagination } = usePagination();
-  const { data } = useGetImports({ page: currentPage, pageSize: currentPageSize });
+  const { data, isPending, isPlaceholderData, isError, refetch } = useGetImports({
+    page: currentPage,
+    pageSize: currentPageSize,
+  });
   const { mutate: deleteImportMutation } = useDeleteImport();
 
   const navigate = useNavigate();
@@ -78,6 +81,10 @@ export const ImportsPage = () => {
         data={data?.data ?? []}
         rowId={(row) => row.importId}
         pagination={processPagination(data?.pagination)}
+        isLoading={isPending || isPlaceholderData}
+        isError={isError}
+        onRetry={() => refetch()}
+        emptyMessage="No imports yet."
         columns={[
           { header: 'Filename', render: (row) => row.fileName },
           {

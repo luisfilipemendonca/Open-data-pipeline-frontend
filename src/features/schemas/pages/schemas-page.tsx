@@ -8,7 +8,10 @@ import type { Schema } from '../types';
 
 export const SchemasPage = () => {
   const { currentPage, currentPageSize, processPagination } = usePagination();
-  const { data } = useGetSchemas({ page: currentPage, pageSize: currentPageSize });
+  const { data, isPending, isPlaceholderData, isError, refetch } = useGetSchemas({
+    page: currentPage,
+    pageSize: currentPageSize,
+  });
 
   const navigate = useNavigate();
 
@@ -31,6 +34,10 @@ export const SchemasPage = () => {
         title="Schemas history"
         data={data?.data ?? []}
         pagination={processPagination(data?.pagination)}
+        isLoading={isPending || isPlaceholderData}
+        isError={isError}
+        onRetry={() => refetch()}
+        emptyMessage="No schemas yet."
         rowId={(row) => row.id}
         columns={[
           { header: 'Name', render: (row) => row.name },
