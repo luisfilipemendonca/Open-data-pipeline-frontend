@@ -1,38 +1,22 @@
-import { Button } from '../ui/button';
 import { Pagination, PaginationContent, PaginationItem } from '../ui/pagination';
 import { ChevronsLeft, ChevronsRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { DataTablePaginationProps, PaginationButtonType } from './types';
 import { useMemo } from 'react';
 import { DataTablePaginationButtonFactory } from './data-table-pagination-factory';
 import { SelectField, type SelectOption } from '../select-field';
+import { DataTablePageLink } from './data-table-page-link';
+import { PAGE_SIZE_OPTIONS } from '@/lib/pagination';
 
 const MAX_VISIBLE_PAGES = 5;
 
-const PAGE_SIZE_OPTIONS: SelectOption[] = [
-  {
-    id: 'option-1',
-    value: '10',
-    label: '10',
-  },
-  {
-    id: 'option-2',
-    value: '20',
-    label: '20',
-  },
-  {
-    id: 'option-3',
-    value: '50',
-    label: '50',
-  },
-  {
-    id: 'option-4',
-    value: '100',
-    label: '100',
-  },
-];
+const PAGE_SIZE_SELECT_OPTIONS: SelectOption[] = PAGE_SIZE_OPTIONS.map((pageSize) => ({
+  id: pageSize,
+  value: String(pageSize),
+  label: String(pageSize),
+}));
 
 export const DataTablePagination = ({ pagination }: DataTablePaginationProps) => {
-  const { page, pageSize, totalPages, onPageChange } = pagination;
+  const { page, pageSize, totalPages } = pagination;
 
   const paginationButtons = useMemo(() => {
     const paginationButtonsArr: PaginationButtonType[] = [];
@@ -99,7 +83,7 @@ export const DataTablePagination = ({ pagination }: DataTablePaginationProps) =>
       <div className="flex items-center gap-2">
         <SelectField
           label="Rows per page"
-          options={PAGE_SIZE_OPTIONS}
+          options={PAGE_SIZE_SELECT_OPTIONS}
           selectedValue={pageSize.toString()}
           onChange={(value) => (value ? pagination?.onPageSizeChange(+value) : undefined)}
         />
@@ -107,26 +91,24 @@ export const DataTablePagination = ({ pagination }: DataTablePaginationProps) =>
       <Pagination className="justify-start w-fit mx-0">
         <PaginationContent>
           <PaginationItem>
-            <Button
-              className="size-9"
+            <DataTablePageLink
+              page={1}
               variant="outline"
               disabled={isBackDisabled}
-              aria-label="Go to first page"
-              onClick={() => onPageChange(1)}
+              label="Go to first page"
             >
               <ChevronsLeft className="text-black" />
-            </Button>
+            </DataTablePageLink>
           </PaginationItem>
           <PaginationItem>
-            <Button
-              className="size-9"
+            <DataTablePageLink
+              page={page - 1}
               variant="outline"
               disabled={isBackDisabled}
-              aria-label="Go to previous page"
-              onClick={() => onPageChange(page - 1)}
+              label="Go to previous page"
             >
               <ChevronLeft className="text-black" />
-            </Button>
+            </DataTablePageLink>
           </PaginationItem>
           {paginationButtons.map((button) => (
             <DataTablePaginationButtonFactory
@@ -134,30 +116,27 @@ export const DataTablePagination = ({ pagination }: DataTablePaginationProps) =>
               type={button.type}
               value={button?.value}
               page={page}
-              onPageChange={onPageChange}
             />
           ))}
           <PaginationItem>
-            <Button
-              className="size-9"
+            <DataTablePageLink
+              page={page + 1}
               variant="outline"
               disabled={isForwardDisabled}
-              aria-label="Go to next page"
-              onClick={() => onPageChange(page + 1)}
+              label="Go to next page"
             >
               <ChevronRight className="text-black" />
-            </Button>
+            </DataTablePageLink>
           </PaginationItem>
           <PaginationItem>
-            <Button
-              className="size-9"
+            <DataTablePageLink
+              page={totalPages}
               variant="outline"
               disabled={isForwardDisabled}
-              aria-label="Go to last page"
-              onClick={() => onPageChange(totalPages)}
+              label="Go to last page"
             >
               <ChevronsRight className="text-black" />
-            </Button>
+            </DataTablePageLink>
           </PaginationItem>
         </PaginationContent>
       </Pagination>

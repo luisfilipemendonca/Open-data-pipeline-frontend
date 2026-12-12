@@ -1,17 +1,20 @@
+import { DEFAULT_PAGINATION_SEARCH } from '@/lib/pagination';
 import type { Pagination } from '@/types/pagination';
-import { useState } from 'react';
+import { useNavigate, useSearch } from '@tanstack/react-router';
 
 export const usePagination = () => {
-  const [currentPage, setCurrentPage] = useState(1);
-  const [currentPageSize, setCurrentPageSize] = useState(10);
+  const search = useSearch({ strict: false });
+  const navigate = useNavigate();
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
+  const currentPage = search.page ?? DEFAULT_PAGINATION_SEARCH.page;
+  const currentPageSize = search.pageSize ?? DEFAULT_PAGINATION_SEARCH.pageSize;
 
   const handlePageSizeChange = (pageSize: number) => {
-    setCurrentPageSize(pageSize);
-    setCurrentPage(1);
+    navigate({
+      to: '.',
+      search: (prev) => ({ ...prev, page: 1, pageSize }),
+      replace: true,
+    });
   };
 
   const processPagination = (pagination: Pagination | undefined) => {
@@ -19,7 +22,6 @@ export const usePagination = () => {
 
     return {
       ...pagination,
-      onPageChange: handlePageChange,
       onPageSizeChange: handlePageSizeChange,
     };
   };

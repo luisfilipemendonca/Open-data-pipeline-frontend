@@ -1,5 +1,5 @@
 import type { Pagination } from '@/types/pagination';
-import type { ReactNode } from 'react';
+import type { PropsWithChildren, ReactNode } from 'react';
 
 export type DataTableColumn<T extends object> = {
   header: string;
@@ -18,7 +18,6 @@ export type DataTableActionSeparator = {
 };
 
 export type BaseDataTablePagination = Pagination & {
-  onPageChange: (page: number) => void;
   onPageSizeChange: (pageSize: number) => void;
 };
 
@@ -40,12 +39,13 @@ export type DataTableActionsProps<T extends object> = {
   actions: (DataTableAction<T> | DataTableActionSeparator)[];
 };
 
-export type DataTablePaginationButtonProps = Pick<
-  BaseDataTablePagination,
-  'page' | 'onPageChange'
-> & {
-  isSelected: boolean;
-};
+export type DataTablePageLinkProps = PropsWithChildren<{
+  page: number;
+  isActive?: boolean;
+  disabled?: boolean;
+  variant?: 'ghost' | 'outline';
+  label?: string;
+}>;
 
 export type PaginationButtonType = {
   type: 'button' | 'ellipsis';
@@ -54,4 +54,4 @@ export type PaginationButtonType = {
 };
 
 export type DataTablePaginationButtonFactoryProps = Omit<PaginationButtonType, 'key'> &
-  Omit<DataTablePaginationButtonProps, 'isSelected'>;
+  Pick<BaseDataTablePagination, 'page'>;
