@@ -22,24 +22,6 @@ export const ImportDetailsTable = ({ importId }: ImportDetailsTableProps) => {
   const columns = useMemo((): DataTableProps<ImportRows>['columns'] => {
     if (!data?.data[0]) return undefined;
 
-    const errorMap = new Map();
-
-    data.data
-      .filter((row) => !row.isValid)
-      .forEach((row) => {
-        let savedErrors = errorMap.get(row.id);
-
-        if (!savedErrors) {
-          savedErrors = [];
-        }
-
-        const rowErrors = row.data.filter((value) => value.error);
-
-        rowErrors.forEach((rowValue) => {
-          errorMap.set(row.id, [...savedErrors, rowValue.error]);
-        });
-      });
-
     return [
       {
         header: 'Line',
@@ -68,11 +50,11 @@ export const ImportDetailsTable = ({ importId }: ImportDetailsTableProps) => {
       },
       {
         header: 'Errors',
-        render: (row) => {
-          const rowErrors = errorMap.get(row.id);
-
-          return rowErrors ? rowErrors.join(',') : '';
-        },
+        render: (row) =>
+          row.data
+            .filter((value) => value.error)
+            .map((value) => value.error)
+            .join(', '),
       },
     ];
   }, [data]);
