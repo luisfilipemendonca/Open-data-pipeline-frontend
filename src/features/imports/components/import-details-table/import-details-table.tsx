@@ -37,13 +37,13 @@ export const ImportDetailsTable = ({ importId }: ImportDetailsTableProps) => {
         header: 'Status',
         render: (row) =>
           row.isValid ? (
-            <AppBadge size="xs" className="flex items-center">
-              <AppBullet />
+            <AppBadge size="xs" variant="outline" className="flex items-center gap-2">
+              <AppBullet variant="success" />
               Valid
             </AppBadge>
           ) : (
-            <AppBadge size="xs" variant="destructive" className="flex items-center">
-              <AppBullet />
+            <AppBadge size="xs" variant="destructive" className="flex items-center gap-2">
+              <AppBullet variant="danger" />
               Error
             </AppBadge>
           ),

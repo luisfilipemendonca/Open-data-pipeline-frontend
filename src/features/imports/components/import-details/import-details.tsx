@@ -4,8 +4,7 @@ import { CircleCheck, CircleX, ChartNoAxesColumn, Calendar, File, Layers } from 
 import { RowDetailsCard } from './rows-details-card';
 import { useGetImportDetails } from '../../hooks/use-get-import-details';
 import { Heading } from '@/components/heading';
-import { AppBadge } from '@/components/app-badge';
-import { AppBullet } from '@/components/app-bullet';
+import { ImportStatusBadge } from '../import-status-badge';
 import { importFormatDate, importFormatDateTime } from '@/lib/date';
 import { AppIconBadge } from '@/components/app-icon-badge';
 import { AppButton } from '@/components/app-button';
@@ -22,10 +21,7 @@ export const ImportDetails = ({ importId }: ImportDetailsProps) => {
         <div className="flex flex-col gap-4">
           <div className="flex gap-4 items-center">
             <Heading>Import #{importDetails.data.importId}</Heading>
-            <AppBadge size="sm" className="flex gap-2">
-              <AppBullet />
-              {importDetails.data.status}
-            </AppBadge>
+            <ImportStatusBadge status={importDetails.data.status} />
           </div>
           <Text>Import started on {importFormatDate(importDetails.data.createdAt)}</Text>
         </div>

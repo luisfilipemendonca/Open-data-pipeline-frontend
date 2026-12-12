@@ -11,6 +11,7 @@ import { useGetSchemasOptions } from '../hooks/use-get-schemas-options';
 import type { Import } from '../types';
 import { useNavigate } from '@tanstack/react-router';
 import { useDeleteImport } from '../hooks/use-delete-import';
+import { ImportStatusBadge } from '../components/import-status-badge';
 
 const CreateImportForm = () => {
   const [schemaOption, setSchemaOption] = useState<SelectOption | undefined>(undefined);
@@ -79,7 +80,10 @@ export const ImportsPage = () => {
         pagination={processPagination(data?.pagination)}
         columns={[
           { header: 'Filename', render: (row) => row.fileName },
-          { header: 'Status', render: (row) => row.status },
+          {
+            header: 'Status',
+            render: (row) => <ImportStatusBadge size="xs" status={row.status} />,
+          },
           {
             header: 'Created at',
             render: (row) => formatDateTime(row.createdAt),

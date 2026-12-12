@@ -1,9 +1,17 @@
 import type { SelectOption } from '@/components/select-field';
 import type { Paginated } from '@/types/pagination';
 
+// Mirrors ImportStatus from the OpenAPI schema. Switch to the generated type in Phase 2.
+export type ImportStatus =
+  | 'pending'
+  | 'processing'
+  | 'completed'
+  | 'completed_with_errors'
+  | 'failed';
+
 export type ImportResponse = {
   import_id: number;
-  status: string;
+  status: ImportStatus;
   file_name: string;
   download_url: string;
   created_at: string;
@@ -12,7 +20,7 @@ export type ImportResponse = {
 
 export type Import = {
   importId: number;
-  status: string;
+  status: ImportStatus;
   fileName: string;
   downloadUrl: string;
   createdAt: string;
@@ -40,7 +48,7 @@ export type ImportDetailsSummaryResponse = {
 
 export type ImportDetailsResponse = {
   import_id: number;
-  status: string;
+  status: ImportStatus;
   download_url: string;
   file_name: string;
   created_at: string;
@@ -58,7 +66,7 @@ type ImportDetailsSummary = {
 
 export type ImportDetails = {
   importId: number;
-  status: string;
+  status: ImportStatus;
   downloadUrl: string;
   fileName: string;
   createdAt: string;

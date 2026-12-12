@@ -40,8 +40,8 @@ export const SchemasDetailsPage = () => {
         </div>
         <Separator orientation="vertical" className="mx-8" />
         <div className="flex-1 gap-4 flex flex-col justify-center">
-          <AppBadge size="sm" className="gap-2">
-            <AppBullet />
+          <AppBadge size="sm" variant="outline" className="gap-2">
+            <AppBullet variant="success" />
             Active
           </AppBadge>
           <dl>
