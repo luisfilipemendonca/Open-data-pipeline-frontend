@@ -13,7 +13,8 @@
     "curly": ["error", "multi-line"],
     "typescript/no-explicit-any": "warn",
     "react/jsx-no-useless-fragment": "warn",
-    "react/react-in-jsx-scope": "off"
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": ["warn", { "allow": ["**/*.css"] }]
   },
   "env": {
     "browser": true

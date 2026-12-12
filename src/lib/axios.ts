@@ -1,5 +1,5 @@
-import axios from 'axios';
+import { create } from 'axios';
 
-export const api = axios.create({
+export const api = create({
   baseURL: import.meta.env.VITE_API_URL,
 });
