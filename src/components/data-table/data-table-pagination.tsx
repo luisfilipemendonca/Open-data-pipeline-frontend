@@ -91,12 +91,8 @@ export const DataTablePagination = ({ pagination }: DataTablePaginationProps) =>
     return paginationButtonsArr;
   }, [page, totalPages]);
 
-  const isFirstPage = page === 1;
-  const isLastPage = page === totalPages;
-  const hasOnlyOnePage = totalPages === 1;
-
-  const isBackDisabled = isFirstPage || hasOnlyOnePage;
-  const isForwardDisabled = isLastPage || hasOnlyOnePage;
+  const isBackDisabled = page <= 1;
+  const isForwardDisabled = page >= totalPages;
 
   return (
     <div className="flex justify-between items-center">
@@ -111,12 +107,24 @@ export const DataTablePagination = ({ pagination }: DataTablePaginationProps) =>
       <Pagination className="justify-start w-fit mx-0">
         <PaginationContent>
           <PaginationItem>
-            <Button className="size-9" variant="outline" disabled={isBackDisabled}>
+            <Button
+              className="size-9"
+              variant="outline"
+              disabled={isBackDisabled}
+              aria-label="Go to first page"
+              onClick={() => onPageChange(1)}
+            >
               <ChevronsLeft className="text-black" />
             </Button>
           </PaginationItem>
           <PaginationItem>
-            <Button className="size-9" variant="outline" disabled={isBackDisabled}>
+            <Button
+              className="size-9"
+              variant="outline"
+              disabled={isBackDisabled}
+              aria-label="Go to previous page"
+              onClick={() => onPageChange(page - 1)}
+            >
               <ChevronLeft className="text-black" />
             </Button>
           </PaginationItem>
@@ -130,12 +138,24 @@ export const DataTablePagination = ({ pagination }: DataTablePaginationProps) =>
             />
           ))}
           <PaginationItem>
-            <Button className="size-9" variant="outline" disabled={isForwardDisabled}>
+            <Button
+              className="size-9"
+              variant="outline"
+              disabled={isForwardDisabled}
+              aria-label="Go to next page"
+              onClick={() => onPageChange(page + 1)}
+            >
               <ChevronRight className="text-black" />
             </Button>
           </PaginationItem>
           <PaginationItem>
-            <Button className="size-9" variant="outline" disabled={isForwardDisabled}>
+            <Button
+              className="size-9"
+              variant="outline"
+              disabled={isForwardDisabled}
+              aria-label="Go to last page"
+              onClick={() => onPageChange(totalPages)}
+            >
               <ChevronsRight className="text-black" />
             </Button>
           </PaginationItem>
