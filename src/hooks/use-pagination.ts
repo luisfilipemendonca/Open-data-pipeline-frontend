@@ -11,6 +11,7 @@ export const usePagination = () => {
 
   const handlePageSizeChange = (pageSize: number) => {
     setCurrentPageSize(pageSize);
+    setCurrentPage(1);
   };
 
   const processPagination = (pagination: Pagination | undefined) => {
