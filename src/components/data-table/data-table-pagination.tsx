@@ -32,7 +32,7 @@ const PAGE_SIZE_OPTIONS: SelectOption[] = [
 ];
 
 export const DataTablePagination = ({ pagination }: DataTablePaginationProps) => {
-  const { page, pageSize, total, totalPages, onPageChange } = pagination;
+  const { page, pageSize, totalPages, onPageChange } = pagination;
 
   const paginationButtons = useMemo(() => {
     const paginationButtonsArr: PaginationButtonType[] = [];
@@ -101,8 +101,8 @@ export const DataTablePagination = ({ pagination }: DataTablePaginationProps) =>
   return (
     <div className="flex justify-between items-center">
       <div className="flex items-center gap-2">
-        <span>Rows per page</span>
         <SelectField
+          label="Rows per page"
           options={PAGE_SIZE_OPTIONS}
           selectedValue={pageSize.toString()}
           onChange={(value) => (value ? pagination?.onPageSizeChange(+value) : undefined)}

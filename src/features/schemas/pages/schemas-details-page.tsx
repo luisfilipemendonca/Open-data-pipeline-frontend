@@ -22,7 +22,7 @@ export const SchemasDetailsPage = () => {
           </AppIconBadge>
         </div>
         <div className="flex flex-col gap-3 flex-4">
-          <Heading>Customer Import</Heading>
+          <Heading>{data?.name ?? 'Untitled schema'}</Heading>
           <Text>
             Schema for importing customer data from CSV files, including validation rules for
             required fields and data formats.
