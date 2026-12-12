@@ -18,5 +18,12 @@
   "env": {
     "browser": true
   },
-  "ignorePatterns": ["node_modules", "dist", "build", "coverage"]
+  "ignorePatterns": [
+    "node_modules",
+    "dist",
+    "build",
+    "coverage",
+    "src/components/ui/**",
+    "src/routeTree.gen.ts"
+  ]
 }
