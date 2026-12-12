@@ -16,7 +16,7 @@ export const SchemasPage = () => {
     navigate({
       to: '/schemas/$schemaId',
       params: {
-        schemaId: row.id.toString(),
+        schemaId: row.id,
       },
     });
   };

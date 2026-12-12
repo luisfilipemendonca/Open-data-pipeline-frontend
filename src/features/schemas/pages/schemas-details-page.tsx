@@ -11,7 +11,7 @@ import { Route } from '@/routes/schemas.$schemaId';
 
 export const SchemasDetailsPage = () => {
   const { schemaId } = Route.useParams();
-  const { data } = useGetSchemaDetails(+schemaId);
+  const { data } = useGetSchemaDetails(schemaId);
 
   return (
     <div className="flex flex-col gap-8">
@@ -22,7 +22,7 @@ export const SchemasDetailsPage = () => {
           </AppIconBadge>
         </div>
         <div className="flex flex-col gap-3 flex-4">
-          <Heading>{data?.name ?? 'Untitled schema'}</Heading>
+          <Heading>{data.name ?? 'Untitled schema'}</Heading>
           <Text>
             Schema for importing customer data from CSV files, including validation rules for
             required fields and data formats.

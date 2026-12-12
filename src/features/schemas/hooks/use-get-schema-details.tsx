@@ -1,9 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
-import { getSchemaDetails } from '../api';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { schemaDetailsQueryOptions } from '../queries';
+import type { SchemaDetails } from '../types';
 
-export const useGetSchemaDetails = (schemaId: number) => {
-  return useQuery({
-    queryKey: ['schemas', schemaId, 'details'],
-    queryFn: () => getSchemaDetails(schemaId),
-  });
+export const useGetSchemaDetails = (schemaId: SchemaDetails['id']) => {
+  return useSuspenseQuery(schemaDetailsQueryOptions(schemaId));
 };
