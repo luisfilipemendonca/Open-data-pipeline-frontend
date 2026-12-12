@@ -1,4 +1,3 @@
-import { RouteError, RouteNotFound, RoutePending } from '@/components/route-status';
 import { ImportDetailsPage } from '@/features/imports/pages/import-details-page';
 import { importDetailsQueryOptions, importRowsQueryOptions } from '@/features/imports/queries';
 import { DEFAULT_PAGINATION_SEARCH, validatePaginationSearch } from '@/lib/pagination';
@@ -27,8 +26,5 @@ export const Route = createFileRoute('/imports/$importId')({
 
     return queryClient.query({ ...importDetailsQueryOptions(importId), staleTime: 'static' });
   },
-  pendingComponent: RoutePending,
-  errorComponent: RouteError,
-  notFoundComponent: RouteNotFound,
   component: ImportDetailsPage,
 });
