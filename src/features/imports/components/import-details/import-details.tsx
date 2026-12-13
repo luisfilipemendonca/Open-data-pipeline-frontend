@@ -9,6 +9,7 @@ import { importFormatDate, importFormatDateTime } from '@/lib/date';
 import { AppIconBadge } from '@/components/app-icon-badge';
 import { AppButton } from '@/components/app-button';
 import type { ImportDetailsProps } from './types';
+import { DeleteImportButton } from '../delete-import-button';
 
 export const ImportDetails = ({ importId }: ImportDetailsProps) => {
   const { data: importDetails } = useGetImportDetails(importId);
@@ -25,7 +26,10 @@ export const ImportDetails = ({ importId }: ImportDetailsProps) => {
         </div>
         <div className="flex gap-3">
           <AppButton variant="outline">Download</AppButton>
-          <AppButton variant="destructive">Delete</AppButton>
+          <DeleteImportButton
+            importId={importDetails.data.importId}
+            fileName={importDetails.data.fileName}
+          />
         </div>
       </div>
       <div className="mb-4">
