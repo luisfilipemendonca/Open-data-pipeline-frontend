@@ -12,6 +12,8 @@ import type { Import } from '../types';
 import { useNavigate } from '@tanstack/react-router';
 import { useDeleteImport } from '../hooks/use-delete-import';
 import { ImportStatusBadge } from '../components/import-status-badge';
+import { ConfirmDialog } from '@/components/confirm-dialog';
+import { useConfirmDialog } from '@/hooks/use-confirm-dialog';
 
 const CreateImportForm = () => {
   const [schemaOption, setSchemaOption] = useState<SelectOption | undefined>(undefined);
@@ -47,7 +49,8 @@ export const ImportsPage = () => {
     page: currentPage,
     pageSize: currentPageSize,
   });
-  const { mutate: deleteImportMutation } = useDeleteImport();
+  const deleteImport = useDeleteImport();
+  const confirmDelete = useConfirmDialog<Import>({ onClosed: deleteImport.reset });
 
   const navigate = useNavigate();
 
@@ -58,6 +61,12 @@ export const ImportsPage = () => {
         importId: row.importId,
       },
     });
+  };
+
+  const handleConfirmDelete = () => {
+    if (!confirmDelete.item) return;
+
+    deleteImport.mutate(confirmDelete.item.importId, { onSuccess: confirmDelete.close });
   };
 
   return (
@@ -112,10 +121,21 @@ export const ImportsPage = () => {
           {
             type: 'item',
             label: 'Delete',
-            callback: (row) => deleteImportMutation(row.importId),
+            callback: confirmDelete.requestConfirm,
             variant: 'destructive',
           },
         ]}
+      />
+      <ConfirmDialog
+        {...confirmDelete.dialogProps}
+        title="Delete import"
+        description={`"${confirmDelete.item?.fileName}" and all its records will be permanently deleted.`}
+        confirmLabel="Delete"
+        pendingLabel="Deleting…"
+        variant="destructive"
+        isPending={deleteImport.isPending}
+        errorMessage={deleteImport.isError ? 'Could not delete the import. Try again.' : undefined}
+        onConfirm={handleConfirmDelete}
       />
     </div>
   );

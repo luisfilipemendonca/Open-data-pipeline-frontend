@@ -8,6 +8,8 @@ import { useGetImportRows } from '../../hooks/use-get-import-rows';
 import type { ImportRows } from '../../types';
 import { useDeleteImportRow } from '../../hooks/use-delete-import-row';
 import type { ImportDetailsTableProps } from './types';
+import { ConfirmDialog } from '@/components/confirm-dialog';
+import { useConfirmDialog } from '@/hooks/use-confirm-dialog';
 
 export const ImportDetailsTable = ({ importId }: ImportDetailsTableProps) => {
   const { currentPage, currentPageSize, processPagination } = usePagination();
@@ -17,7 +19,17 @@ export const ImportDetailsTable = ({ importId }: ImportDetailsTableProps) => {
     page: currentPage,
     pageSize: currentPageSize,
   });
-  const { mutate: deleteImportRowMutation } = useDeleteImportRow();
+  const deleteImportRow = useDeleteImportRow();
+  const confirmDelete = useConfirmDialog<ImportRows>({ onClosed: deleteImportRow.reset });
+
+  const handleConfirmDelete = () => {
+    if (!confirmDelete.item) return;
+
+    deleteImportRow.mutate(
+      { importId, rowId: confirmDelete.item.id },
+      { onSuccess: confirmDelete.close },
+    );
+  };
 
   const columns = useMemo((): DataTableProps<ImportRows>['columns'] => {
     if (!data?.data[0]) return undefined;
@@ -59,35 +71,50 @@ export const ImportDetailsTable = ({ importId }: ImportDetailsTableProps) => {
     ];
   }, [data]);
   return (
-    <DataTable
-      title="Import records"
-      rowId={(row) => row.id}
-      data={data?.data ?? []}
-      columns={columns}
-      pagination={processPagination(data?.pagination)}
-      isLoading={isPending || isPlaceholderData}
-      isError={isError}
-      onRetry={() => refetch()}
-      emptyMessage="This import has no records."
-      actions={[
-        {
-          type: 'item',
-          label: 'Edit',
-          callback: (row) => console.log(row),
-        },
-        {
-          type: 'item',
-          label: 'History',
-          callback: (row) => console.log(row),
-        },
-        { type: 'separator' },
-        {
-          type: 'item',
-          label: 'Delete',
-          callback: (row) => deleteImportRowMutation({ importId, rowId: row.id }),
-          variant: 'destructive',
-        },
-      ]}
-    />
+    <>
+      <DataTable
+        title="Import records"
+        rowId={(row) => row.id}
+        data={data?.data ?? []}
+        columns={columns}
+        pagination={processPagination(data?.pagination)}
+        isLoading={isPending || isPlaceholderData}
+        isError={isError}
+        onRetry={() => refetch()}
+        emptyMessage="This import has no records."
+        actions={[
+          {
+            type: 'item',
+            label: 'Edit',
+            callback: (row) => console.log(row),
+          },
+          {
+            type: 'item',
+            label: 'History',
+            callback: (row) => console.log(row),
+          },
+          { type: 'separator' },
+          {
+            type: 'item',
+            label: 'Delete',
+            callback: confirmDelete.requestConfirm,
+            variant: 'destructive',
+          },
+        ]}
+      />
+      <ConfirmDialog
+        {...confirmDelete.dialogProps}
+        title="Delete record"
+        description={`Line ${confirmDelete.item?.rowNumber} will be permanently deleted from this import.`}
+        confirmLabel="Delete"
+        pendingLabel="Deleting…"
+        variant="destructive"
+        isPending={deleteImportRow.isPending}
+        errorMessage={
+          deleteImportRow.isError ? 'Could not delete the record. Try again.' : undefined
+        }
+        onConfirm={handleConfirmDelete}
+      />
+    </>
   );
 };
