@@ -35,7 +35,7 @@ export const DataTable = <T extends object>({
     if (isLoading) {
       return Array.from({ length: skeletonRowCount }, (_, rowIndex) => (
         <TableRow key={`skeleton-${rowIndex}`}>
-          {Array.from({ length: columnCount }, (_, cellIndex) => (
+          {Array.from({ length: columnCount }, (_cell, cellIndex) => (
             <TableCell key={`skeleton-${rowIndex}-${cellIndex}`}>
               <AppSkeleton className="h-5 w-full" />
             </TableCell>
