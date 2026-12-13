@@ -1,5 +1,18 @@
-import { QueryClient } from '@tanstack/react-query';
+import { MutationCache, QueryClient } from '@tanstack/react-query';
 import { HttpStatusCode, isAxiosError } from 'axios';
+import { notify } from './toast';
+
+/** Set on a mutation's `meta` to show a toast when it succeeds or fails. */
+type MutationToastMeta = {
+  successMessage?: string;
+  errorMessage?: string;
+};
+
+declare module '@tanstack/react-query' {
+  interface Register {
+    mutationMeta: MutationToastMeta;
+  }
+}
 
 const MAX_QUERY_RETRIES = 3;
 const DEFAULT_STALE_TIME_MS = 30_000;
@@ -27,7 +40,19 @@ const shouldRetryQuery = (failureCount: number, error: unknown) => {
   return failureCount < MAX_QUERY_RETRIES;
 };
 
+const mutationCache = new MutationCache({
+  onSuccess: (_data, _variables, _onMutateResult, mutation) => {
+    const message = mutation.meta?.successMessage;
+    if (message) notify.success(message);
+  },
+  onError: (_error, _variables, _onMutateResult, mutation) => {
+    const message = mutation.meta?.errorMessage;
+    if (message) notify.error(message);
+  },
+});
+
 export const queryClient = new QueryClient({
+  mutationCache,
   defaultOptions: {
     queries: {
       staleTime: DEFAULT_STALE_TIME_MS,

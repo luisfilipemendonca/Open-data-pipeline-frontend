@@ -9,6 +9,8 @@ export const useDeleteImportRow = () => {
 
   return useMutation({
     mutationKey: mutationKeys.deleteImportRow,
+    // Errors are shown in the confirm dialog, so only success gets a toast.
+    meta: { successMessage: 'Record deleted.' },
     mutationFn: ({ importId, rowId }: DeleteImportRowData) => deleteImportRow({ importId, rowId }),
     onSuccess: (_, data) => {
       return queryClient.invalidateQueries({
