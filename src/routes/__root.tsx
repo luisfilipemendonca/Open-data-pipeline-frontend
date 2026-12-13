@@ -1,4 +1,5 @@
 import { AppSidebar } from '@/components/app-sidebar';
+import { AppToaster } from '@/components/app-toaster';
 import type { QueryClient } from '@tanstack/react-query';
 import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
 
@@ -13,6 +14,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       <div className="flex-1 py-4 px-6">
         <Outlet />
       </div>
+      <AppToaster />
     </div>
   ),
 });
