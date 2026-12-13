@@ -16,7 +16,8 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "prepare": "husky"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -44,7 +45,9 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "husky": "^9.1.7",
     "jsdom": "^31.3.0",
+    "lint-staged": "^17.7.0",
     "openapi-typescript": "^7.13.0",
     "oxfmt": "^0.74.0",
     "oxlint": "^1.88.0",
@@ -52,5 +55,12 @@
     "typescript": "~5.9.3",
     "vite": "^8.3.4",
     "vitest": "^5.1.2"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js}": [
+      "oxfmt --no-error-on-unmatched-pattern",
+      "oxlint"
+    ],
+    "*.{json,css,md,yml}": "oxfmt --no-error-on-unmatched-pattern"
   }
 }

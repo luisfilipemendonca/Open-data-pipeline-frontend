@@ -1,0 +1,12 @@
+# All checks before anything is pushed. Skip once with: git push --no-verify
+echo "pre-push: running format, lint, typecheck, tests and build..."
+npm run format:check && npm run lint && npm run typecheck && npm test && npm run build
+STATUS=$?
+
+# The build only checks that the app compiles; its output isn't needed.
+rm -rf dist
+
+if [ "$STATUS" -ne 0 ]; then
+  echo "pre-push: checks failed, nothing was pushed."
+  exit 1
+fi
