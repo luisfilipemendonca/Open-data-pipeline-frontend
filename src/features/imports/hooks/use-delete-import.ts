@@ -10,7 +10,9 @@ export const useDeleteImport = () => {
   return useMutation({
     mutationKey: mutationKeys.deleteImport,
     mutationFn: (importId: Import['importId']) => deleteImport(importId),
-    onSuccess: () => {
+    onSuccess: (_, importId) => {
+      // Drop the deleted import's details and rows so they aren't refetched (404) by the invalidation below.
+      queryClient.removeQueries({ queryKey: queryKeys.byId(importId) });
       return queryClient.invalidateQueries({
         queryKey: queryKeys.all,
       });
