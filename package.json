@@ -11,6 +11,7 @@
     "dev": "npm run generate:api && vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "typecheck": "tsc -b",
     "preview": "vite preview",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
